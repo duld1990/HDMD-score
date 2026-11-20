@@ -1,0 +1,40 @@
+# ============================================================
+# Figure 4B configuration
+# Age-dependent cluster occurrence donut plot
+# ============================================================
+
+input_files:
+  mouse_cluster_occurrence: "../../../data/cl_occ.csv"
+
+output_dir: "./res"
+
+analysis:
+  age_order:
+    - "6mo"
+    - "9mo"
+    - "12mo"
+
+  group_order:
+    - "WT"
+    - "HD"
+
+  show_pct_threshold: 5
+
+figure:
+  dpi: 600
+  font: "Arial"
+
+  outer_radius: 1.18
+  ring_width: 0.55
+  pct_distance: 0.76
+
+colors:
+  C0: "#cfe8d5"
+  C1: "#dff0dc"
+  C5: "#b9dfc5"
+  C2: "#d9c7e8"
+  C7: "#c9b0df"
+  C3: "#cfe0f0"
+  C4: "#e6e6e6"
+  C8: "#d9d9d9"
+  Rear: "#f6d6a8"

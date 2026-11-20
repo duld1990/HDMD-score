@@ -1,0 +1,78 @@
+# ============================================================
+# Figure 8D configuration
+# HD motor dysfunction (HDMD) score
+# ============================================================
+
+input_files:
+  # GitHub repo version
+  feature_matrix_15min: "../../../data/HDMD_uhdrs/feat_15min.csv"
+
+  # 如果你暂时还没有把 Figure5 输出放进 repo，可以先用绝对路径：
+  # feature_matrix_15min: "F:/YOLO_training_videos/final_data/CBS_transition_signature_stepwise/FINAL_age_conditioned_HD_classifier/step11_temporal_bin_resolution_comparison/feat_15min.csv"
+
+output_dir: "../../../figures/Fig7/7/res/upstream"
+
+analysis:
+  age_order:
+    - "6mo"
+    - "9mo"
+    - "12mo"
+
+  group_order:
+    - "WT"
+    - "HD"
+
+  duration_feature_prefix: "syllable_mean_duration_"
+
+  cluster_transition_prefix: "cluster_trans_"
+  cluster_transition_suffix: "_noself"
+
+  # Based on your Figure 6C duration trajectory
+  HD_longer_syllables:
+    - 41
+    - 30
+    - 44
+    - 33
+    - 2
+    - 40
+
+  HD_shorter_syllables:
+    - 22
+    - 27
+    - 24
+    - 36
+
+  # Based on your Figure 7 transition network / hub shift interpretation
+  HD_associated_clusters:
+    - "C3"
+    - "C4"
+    - "C5"
+    - "C8"
+
+  WT_associated_clusters:
+    - "Rear"
+    - "C9"
+    - "C2"
+
+  remove_outliers: true
+  iqr_multiplier: 1.5
+
+  statistical_test: "mannwhitneyu"
+
+figure:
+  dpi: 600
+  font: "DejaVu Sans"
+
+  figsize_width: 6.0
+  figsize_height: 4.4
+
+  box_width: 0.55
+  age_spacing: 2.2
+  group_offset: 0.35
+
+colors:
+  WT_fill: "#B8C4D8"
+  WT_point: "#5F86B5"
+
+  HD_fill: "#C8B8D9"
+  HD_point: "#8E63CE"

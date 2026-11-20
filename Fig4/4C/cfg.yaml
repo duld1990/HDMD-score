@@ -1,0 +1,52 @@
+# ============================================================
+# Figure 4C configuration
+# Age-dependent cluster-level HD-WT differential transition graph
+# ============================================================
+
+input_files:
+  transition_bouts:
+    6mo: "../../../data/tr_6mo.csv"
+    9mo: "../../../data/tr_9mo.csv"
+    12mo: "../../../data/tr_12mo.csv"
+
+output_dir: "./res"
+
+analysis:
+  age_order:
+    - "6mo"
+    - "9mo"
+    - "12mo"
+
+  remove_self_transitions: true
+
+  p_thresh: 0.05
+  topk_diff_per_node: 2
+  min_abs_diff: 0.00
+
+  remove_outliers_for_diff: true
+  iqr_multiplier: 1.5
+
+figure:
+  dpi: 600
+  font: "Arial"
+
+  node_radius: 0.12
+  node_label_size: 10
+
+  edge_min_width: 0.9
+  edge_max_width: 3.2
+  arrow_size: 12
+  arrow_shrink: 28
+
+  circle_radius: 1.0
+  ax_limit: 1.38
+
+colors:
+  WT: "#5A7FBE"
+  HD: "#7B5CB8"
+
+  node_fill: "#AFC2E8"
+  node_edge: "#FFFFFF"
+  node_text: "#FFFFFF"
+
+  lighten_amount: 0.50

@@ -1,0 +1,55 @@
+# ============================================================
+# Figure 3D configuration
+# Differential intra-cluster transition circular graphs
+# ============================================================
+
+input_files:
+  transition_bouts: "../../../data/tr_12mo.csv"
+
+output_dir: "./res"
+
+analysis:
+  age: "12mo"
+
+  target_clusters:
+    - 3
+    - 4
+    - 5
+    - 8
+
+  alpha: 0.05
+  remove_outliers: true
+  iqr_multiplier: 1.5
+
+  # If edges are too many, set this to 0.02 or 0.03.
+  min_abs_diff_to_draw: 0.00
+
+  # If you want only top N significant edges per panel, set e.g. 10.
+  # Use null to keep all significant edges.
+  max_edges_per_panel: null
+
+  exclude_mice: []
+
+figure:
+  dpi: 600
+  font: "Arial"
+
+  node_size: 680
+  label_size: 10
+  title_size: 13
+
+  edge_base_width: 0.7
+  edge_scale: 9
+  arrow_size: 14
+  arrow_margin_extra: 7
+
+  circle_limit: 1.35
+  layout_scale: 1.0
+
+colors:
+  HD_up: "#5A7FBE"
+  HD_down: "#7B5CB8"
+
+  node_fill: "#8EA3C8"
+  node_edge: "#FFFFFF"
+  node_label: "#FFFFFF"

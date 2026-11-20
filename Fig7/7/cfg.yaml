@@ -1,0 +1,4 @@
+output_dir: "../../../figures/Fig7/7/res"
+figure:
+  dpi: 300
+  font: "DejaVu Sans"

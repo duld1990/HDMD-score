@@ -1,0 +1,52 @@
+# ============================================================
+# Figure 6C configuration
+# Age-dependent duration effect trajectory plot
+# ============================================================
+
+input_files:
+  feature_matrix_15min: "../../FigS3/bin/res/feat_15min.csv"
+
+  feature_importance:
+    6mo: "../../../data/lc6/feat_imp.csv"
+    9mo: "../../../data/lc9/feat_imp.csv"
+
+output_dir: "./res"
+
+analysis:
+  age_order:
+    - "6mo"
+    - "9mo"
+
+  group_order:
+    - "WT"
+    - "HD"
+
+  # Figure 6C uses top 9mo duration features
+  n_show: 10
+
+  duration_feature_prefix: "syllable_mean_duration_"
+
+  remove_outliers: true
+  iqr_multiplier: 1.5
+
+  statistical_test: "mannwhitneyu"
+
+  # Only for display, not changing raw values
+  stagger_min_gap: 0.35
+
+figure:
+  dpi: 600
+  font: "Arial"
+
+  figsize_width: 7.4
+  figsize_height: 5.8
+
+  min_dot_size: 55
+  max_dot_size: 260
+
+  xlim_min: -0.20
+  xlim_max: 1.35
+
+colors:
+  HD_longer: "#B55A7A"
+  HD_shorter: "#4C78A8"

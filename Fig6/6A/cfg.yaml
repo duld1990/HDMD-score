@@ -1,0 +1,38 @@
+# ============================================================
+# Figure 6A configuration
+# Feature-type contribution in 12mo combined classifier
+# ============================================================
+
+input_files:
+  # 推荐你把 F:\LC_12mo_combined 里的三个文件复制到 repo data 里
+  # G:\mouse_behavior_analysis\data\processed\LC_12mo_combined\
+  contribution_matrix: "../../../data/lc12/contrib.csv"
+  feature_values: "../../../data/lc12/feat_vals.csv"
+  prediction_metadata: "../../../data/lc12/pred_meta.csv"
+
+output_dir: "./res"
+
+figure:
+  dpi: 600
+  font: "Arial"
+  figsize_width: 6.2
+  figsize_height: 4.2
+
+  bar_color: "#B8C4D8"
+  edge_color: "black"
+
+analysis:
+  save_feature_level_table: true
+  save_feature_type_summary: true
+
+feature_type_order:
+  - "Syllable transition"
+  - "Cluster transition"
+  - "Syllable occurrence"
+  - "Syllable frequency"
+  - "Syllable duration"
+  - "Cluster occurrence"
+  - "Kinematics"
+  - "Motif"
+  - "Network"
+  - "Other"

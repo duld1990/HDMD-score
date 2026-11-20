@@ -1,0 +1,38 @@
+# ============================================================
+# Figure 5D + Table 1 configuration
+# 15-min best feature block confusion matrices and summary table
+# ============================================================
+
+input_files:
+  # Priority 1: rechecked 15-min performance table.
+  # If this file exists, the script will use it first.
+  recheck_performance: "../../../data/preprint_classifier/perf_15_preprint.csv"
+
+  # Priority 2: original temporal-resolution performance table.
+  # The script will filter window_minutes == 15.
+  original_performance: "../../FigS3/bin/res/perf_blocks.csv"
+
+output_dir: "./res"
+
+analysis:
+  age_order:
+    - "6mo"
+    - "9mo"
+    - "12mo"
+
+  target_window_minutes: 15
+  best_metric: "AUC_oriented"
+
+figure:
+  dpi: 600
+  font: "Arial"
+
+  confusion_figsize_width: 10.4
+  confusion_figsize_height: 3.4
+
+  table_figsize_width: 7.6
+  table_figsize_height: 3.0
+
+  cmap: "Greys"
+  vmin: 0
+  vmax: 1

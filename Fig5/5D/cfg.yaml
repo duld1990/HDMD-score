@@ -1,0 +1,64 @@
+# ============================================================
+# Figure 6A/B configuration
+# Duration contribution and representative syllable examples
+# ============================================================
+
+input_files:
+  feature_matrix_15min: "../../FigS3/bin/res/feat_15min.csv"
+
+  feature_importance:
+    6mo: "../../../data/lc6/feat_imp.csv"
+    9mo: "../../../data/lc9/feat_imp.csv"
+
+output_dir: "./res"
+
+analysis:
+  age_order:
+    - "6mo"
+    - "9mo"
+
+  group_order:
+    - "WT"
+    - "HD"
+
+  # Figure 6A: keep original full bubble heatmap
+  top_n_each_age_for_panel_A: 20
+
+  # Figure 6B: only selected representative syllables
+  selected_syllables_for_panel_B:
+    - 27
+    - 41
+    - 30
+
+  duration_feature_prefix: "syllable_mean_duration_"
+
+  remove_outliers: true
+  iqr_multiplier: 1.5
+
+  statistical_test: "mannwhitneyu"
+
+figure:
+  dpi: 600
+  font: "Arial"
+
+  figsize_width: 12.5
+  figsize_height: 6.2
+
+  panel_A_height_ratio: 0.75
+  panel_B_height_ratio: 1.25
+
+  bubble_cmap: "bwr"
+  bubble_vmin: -1.2
+  bubble_vmax: 1.2
+  bubble_min_size: 90
+  bubble_max_size: 420
+
+colors:
+  WT_fill: "#B8C4D8"
+  WT_point: "#5F86B5"
+
+  HD_fill: "#C8B8D9"
+  HD_point: "#8E63CE"
+
+  WT_color: "#5A7FBE"
+  HD_color: "#7B5CB8"

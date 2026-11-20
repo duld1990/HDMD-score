@@ -1,0 +1,55 @@
+# ============================================================
+# Figure 1L configuration
+# 12mo syllable transition circular network
+# ============================================================
+
+# Input transition table
+# Required columns:
+# - name
+# - group
+# - from_syllable
+# - to_syllable
+input_file: "../../../data/tr_12mo.csv"
+
+# Output folder for generated figures and tables
+output_dir: "./res"
+
+# Syllables used for the circular transition network
+# 45 means syllables 0-44
+syllables_to_use: 45
+
+# Number of top transitions plotted for WT and HD networks
+top_n_wt: 30
+top_n_hd: 30
+
+# Significant HD-WT transition edges
+p_cutoff: 0.05
+top_n_diff: 20
+
+# Figure appearance
+figure:
+  dpi: 600
+  font: "Arial"
+
+# Node and edge settings
+network:
+  node_radius: 0.085
+  min_edge_width: 0.9
+  max_edge_width: 4.2
+  inside_strength: 0.38
+  base_curve_offset: 0.16
+  pair_spread_step: 0.045
+  rank_spread_step: 0.012
+  target_stop_multiplier: 1.55
+
+# Colors
+colors:
+  WT_primary: "#5A7FBE"
+  WT_secondary: "#8FA9D6"
+  HD_primary: "#7B5CB8"
+  HD_secondary: "#A98AD6"
+  HD_increased: "#D95F8D"
+  HD_decreased: "#5A7FBE"
+  node_fill: "#D9E2F3"
+  node_edge: "#FFFFFF"
+  text: "#2B2B2B"

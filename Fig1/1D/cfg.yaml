@@ -1,0 +1,33 @@
+# ============================================================
+# Figure 1K configuration
+# NC-like ranked syllable occurrence/frequency and occurrence changes
+# ============================================================
+
+input_files:
+  discovery_feature_matrix: "../../../data/feat_12bin.csv"
+
+prepared_files:
+  occurrence: "./res/12mo_mouse_level_syllable_occurrence_long.csv"
+  frequency: "./res/12mo_mouse_level_syllable_frequency_long.csv"
+
+output_dir: "./res"
+
+analysis:
+  age: "12mo"
+  syllables_to_use: 45
+  remove_outliers: true
+  iqr_multiplier: 1.5
+  use_equal_var: true
+  pseudocount: 1.0e-9
+
+figure:
+  dpi: 600
+  font: "Arial"
+
+colors:
+  WT: "#A6A6A6"
+  WT_light: "#CFCFCF"
+  HD: "#7B5CB8"
+  HD_light: "#BFA7E8"
+  down: "#5A7FBE"
+  up: "#D95F8D"

@@ -1,0 +1,6 @@
+component,definition,features_or_clusters_used
+duration_remodeling_score,mean z(duration of HD-longer syllables) - mean z(duration of HD-shorter syllables),"HD-longer: ['syllable_mean_duration_41', 'syllable_mean_duration_30', 'syllable_mean_duration_44', 'syllable_mean_duration_33', 'syllable_mean_duration_2', 'syllable_mean_duration_40']; HD-shorter: ['syllable_mean_duration_22', 'syllable_mean_duration_27', 'syllable_mean_duration_24', 'syllable_mean_duration_36']"
+hub_shift_score,mean PageRank of HD-associated clusters - mean PageRank of WT-associated clusters,"HD-associated: ['C3', 'C4', 'C5', 'C8']; WT-associated: ['Rear', 'C2']"
+transition_entropy,Shannon entropy of cluster transition probabilities,All nonzero cluster transition probabilities
+hdmd_score,"mean of z(duration_remodeling_score), z(hub_shift_score), and z(transition_entropy)",Composite of three z-scored components
+transition_network_score,mean of z(hub_shift_score) and z(transition_entropy),Composite of two z-scored transition-network components

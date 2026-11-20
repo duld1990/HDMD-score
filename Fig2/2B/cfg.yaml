@@ -1,0 +1,37 @@
+# ============================================================
+# Figure 2B configuration
+# 12mo cluster-level occurrence plot
+# ============================================================
+
+input_files:
+  occurrence: "../../../data/syl_occ_12mo.csv"
+
+output_dir: "./res"
+
+analysis:
+  remove_outliers: true
+  iqr_multiplier: 1.5
+  use_equal_var: true
+
+figure:
+  dpi: 600
+  font: "Arial"
+
+colors:
+  WT_main: "#5A7FBE"
+  HD_main: "#7B5CB8"
+  WT_fill: "#B8C8E8"
+  HD_fill: "#C7B6E6"
+  WT_dot: "#2E5A9E"
+  HD_dot: "#5A3F9E"
+
+cluster_colors:
+  C0: "#cfe8d5"
+  C1: "#dff0dc"
+  C5: "#b9dfc5"
+  C2: "#d9c7e8"
+  C7: "#c9b0df"
+  C3: "#cfe0f0"
+  C4: "#e6e6e6"
+  C8: "#d9d9d9"
+  Rear: "#f6d6a8"

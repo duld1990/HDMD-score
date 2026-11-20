@@ -1,0 +1,30 @@
+# ============================================================
+# Figure 2C configuration
+# Syllable-level occurrence within significant clusters
+# ============================================================
+
+input_files:
+  syllable_bouts: "../../../data/syl_bouts_12mo.csv"
+
+output_dir: "./res"
+
+analysis:
+  age: "12mo"
+  alpha: 0.05
+  remove_outliers: true
+  iqr_multiplier: 1.5
+  use_equal_var: true
+
+target_clusters:
+  - 5
+  - 3
+  - 4
+  - 8
+
+figure:
+  dpi: 600
+  font: "Arial"
+
+colors:
+  WT: "#5A7FBE"
+  HD: "#7B5CB8"

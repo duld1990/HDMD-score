@@ -1,0 +1,41 @@
+# ============================================================
+# Figure 4D configuration
+# Age-dependent cluster occurrence bubble heatmap
+# ============================================================
+
+input_files:
+  discovery_feature_matrix: "../../../data/feat_12bin.csv"
+
+output_dir: "./res"
+
+analysis:
+  age_order:
+    - "6mo"
+    - "9mo"
+    - "12mo"
+
+  group_order:
+    - "WT"
+    - "HD"
+
+  remove_outliers: true
+  iqr_multiplier: 1.5
+  use_equal_var: true
+  pseudocount: 1.0e-6
+
+figure:
+  dpi: 600
+  font: "Arial"
+
+  y_gap: 0.72
+  vmin: -2
+  vmax: 2
+
+  figsize_width: 11.5
+  figsize_height: 3.6
+
+  pvalue_legend_x: 1.16
+  pvalue_legend_y: 0.62
+
+colors:
+  cmap: "bwr"

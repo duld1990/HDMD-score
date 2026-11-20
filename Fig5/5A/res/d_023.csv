@@ -1,0 +1,7 @@
+Metric,6mo,9mo,12mo
+Feature block,syllable_mean_duration,syllable_mean_duration,combined
+Accuracy,56.9,81.8,76.5
+Precision,64.5,80.8,76.8
+Recall,50.0,87.5,77.9
+F1-score,56.3,84.0,77.4
+AUC,62.7,81.5,85.3

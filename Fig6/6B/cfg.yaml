@@ -1,0 +1,91 @@
+# ============================================================
+# Figure 6B-E configuration
+# 12mo cluster transition network reorganization
+# ============================================================
+
+input_files:
+  # GitHub repo version:
+  feature_matrix_15min: "../../FigS3/bin/res/feat_15min.csv"
+
+  # 如果你暂时还没有把 Figure5 输出放进 repo，也可以先改成绝对路径：
+  # feature_matrix_15min: "F:/YOLO_training_videos/final_data/CBS_transition_signature_stepwise/FINAL_age_conditioned_HD_classifier/step11_temporal_bin_resolution_comparison/feat_15min.csv"
+
+output_dir: "./res"
+
+analysis:
+  age: "12mo"
+
+  group_order:
+    - "WT"
+    - "HD"
+
+  cluster_transition_prefix: "cluster_trans_"
+  cluster_transition_suffix: "_noself"
+
+  remove_outliers: true
+  iqr_multiplier: 1.5
+
+  edge_quantile_group_network: 0.70
+  top_n_difference_edges: 18
+  top_n_nodes: 4
+  top_k_edges_per_node: 6
+
+figure:
+  dpi: 600
+  font: "Arial"
+
+  network_fig_width: 14
+  network_fig_height: 6.8
+
+  difference_network_fig_width: 6.8
+  difference_network_fig_height: 6.8
+
+  entropy_fig_width: 3.8
+  entropy_fig_height: 4.6
+
+  top4_fig_width: 12.8
+  top4_fig_height: 4.0
+
+colors:
+  WT_fill: "#B8C4D8"
+  WT_point: "#5A7FBE"
+
+  HD_fill: "#C8B8D9"
+  HD_point: "#7B5CB8"
+
+  HD_increased: "#B55A7A"
+  HD_decreased: "#4C78A8"
+
+cluster_display:
+  node_label_map:
+    C0: "C0"
+    C1: "C1"
+    C2: "C2"
+    C3: "C3"
+    C4: "C4"
+    C5: "C5"
+    C7: "C7"
+    C8: "C8"
+    Rear: "C9"
+
+  behavior_name_map:
+    C0: "Head turning"
+    C1: "Body turning"
+    C2: "Turning locomotion"
+    C3: "Slow rotation"
+    C4: "Grooming"
+    C5: "Fragmented locomotion"
+    C7: "Low movement"
+    C8: "Low activity"
+    Rear: "Rearing"
+
+  cluster_color_map:
+    C0: "#cfe8d5"
+    C1: "#dff0dc"
+    C2: "#d9c7e8"
+    C3: "#cfe0f0"
+    C4: "#e6e6e6"
+    C5: "#b9dfc5"
+    C7: "#c9b0df"
+    C8: "#d9d9d9"
+    Rear: "#f6d6a8"

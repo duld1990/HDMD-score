@@ -1,0 +1,66 @@
+# ============================================================
+# Figure 5A/B configuration
+# Temporal-bin resolution comparison
+# ============================================================
+
+input_files:
+  discovery_feature_matrix: "../../../data/feat_12bin.csv"
+
+output_dir: "./res"
+
+analysis:
+  age_order:
+    - "6mo"
+    - "9mo"
+    - "12mo"
+
+  window_minutes_list:
+    - 5
+    - 10
+    - 15
+    - 20
+
+  best_metric: "AUC_oriented"
+
+  random_state: 88
+  n_splits_max: 5
+
+  logistic_regression:
+    penalty: "elasticnet"
+    solver: "saga"
+    l1_ratio: 0.5
+    C: 1.0
+    max_iter: 8000
+    class_weight: "balanced"
+
+feature_blocks:
+  syllable_occurrence:
+    - "syllable_occurrence_"
+
+  syllable_bout_freq:
+    - "syllable_bout_freq_"
+
+  syllable_mean_duration:
+    - "syllable_mean_duration_"
+
+  syllable_transition:
+    - "syll_trans_"
+    - "syllable_trans_"
+    - "syllable_transition_"
+
+  cluster_occurrence:
+    - "cluster_occurrence_"
+
+  cluster_transition:
+    - "cluster_trans_"
+
+figure:
+  dpi: 600
+  font: "Arial"
+
+  heatmap_width: 5.4
+  heatmap_height: 3.8
+
+  cmap: "Greys"
+  vmin: 0
+  vmax: 1

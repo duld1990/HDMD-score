@@ -1,0 +1,42 @@
+# ============================================================
+# Figure 3B configuration
+# UMAP density contour from Keypoint-MoSeq latent state
+# ============================================================
+
+input_files:
+  model_dir: "../../../data/kpms_12mo"
+  results_h5: "../../../data/kpms_12mo/results.h5"
+
+output_dir: "./res"
+
+analysis:
+  target_clusters:
+    - 3
+    - 4
+    - 5
+    - 8
+
+  max_points_per_group: 80000
+  random_seed: 42
+
+  n_neighbors: 30
+  min_dist: 0.20
+  n_pca: 20
+
+figure:
+  dpi: 600
+  font: "Arial"
+
+  point_size: 1.0
+  point_alpha: 0.18
+
+  contour_levels: 3
+  contour_low_frac: 0.70
+  contour_high_frac: 0.96
+  contour_linewidth: 1.4
+  gridsize: 220
+  share_axis: false
+
+colors:
+  WT: "#5A7FBE"
+  HD: "#D84A4A"
