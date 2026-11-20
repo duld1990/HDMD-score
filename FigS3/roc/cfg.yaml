@@ -1,0 +1,61 @@
+# ============================================================
+# Figure 5C configuration
+# 15-min ROC comparison across feature spaces
+# ============================================================
+
+input_files:
+  # Priority 1: rechecked 15-min prediction table.
+  # If this exists, the script will use it first.
+  recheck_predictions: "../../../data/preprint_classifier/pred_15_preprint.csv"
+
+  # Priority 2: original temporal-resolution prediction table.
+  # The script will filter window_minutes == 15.
+  original_predictions: "../bin/res/pred_blocks.csv"
+
+output_dir: "./res"
+
+analysis:
+  age_order:
+    - "6mo"
+    - "9mo"
+    - "12mo"
+
+  target_window_minutes: 15
+
+figure:
+  dpi: 600
+  font: "Arial"
+
+  figsize_width: 14.4
+  figsize_height: 4.2
+
+  xlim_min: 0
+  xlim_max: 1
+  ylim_min: 0
+  ylim_max: 1.02
+
+  best_line_width: 3.0
+  other_line_width: 1.7
+
+  best_alpha: 1.0
+  other_alpha: 0.75
+
+feature_block_names:
+  syllable_occurrence: "Syllable occurrence"
+  syllable_bout_freq: "Syllable frequency"
+  syllable_frequency: "Syllable frequency"
+  syllable_mean_duration: "Syllable duration"
+  syllable_transition: "Syllable transition"
+  cluster_occurrence: "Cluster occurrence"
+  cluster_transition: "Cluster transition"
+  combined: "Combined"
+
+feature_block_colors:
+  syllable_occurrence: "#4C78A8"
+  syllable_bout_freq: "#4C78A8"
+  syllable_frequency: "#4C78A8"
+  syllable_mean_duration: "#72B7B2"
+  syllable_transition: "#F58518"
+  cluster_occurrence: "#E45756"
+  cluster_transition: "#9D755D"
+  combined: "#54A24B"
